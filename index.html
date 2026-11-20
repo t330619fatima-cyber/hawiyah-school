@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الابتدائية الثالثة والمتوسطة الثانية بالحوية - مستودع الملفات</title>
+    <!-- استدعاء خط Cairo للغة العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FDE2E4',
+                            purple: '#E2D4F0',
+                            blue: '#D3E4FD',
+                            darkPurple: '#5E4A7D',
+                            text: '#4A4A4A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            background-image: radial-gradient(#E2D4F0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* تصميم شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6bcfa; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b794f6; 
+        }
+        /* حركات التنبيه */
+        .toast-enter {
+            transform: translateY(100%);
+            opacity: 0;
+        }
+        .toast-enter-active {
+            transform: translateY(0);
+            opacity: 1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toast-leave {
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="font-sans text-pastel-text min-h-screen flex flex-col">
+
+    <!-- الرأس (Header) -->
+    <header class="bg-gradient-to-l from-pink-200 via-purple-200 to-blue-200 shadow-md py-8 rounded-b-3xl mb-8 relative overflow-hidden">
+        <!-- زينة للخلفية -->
+        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white opacity-20 rounded-full blur-2xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-pink-400 opacity-10 rounded-full blur-2xl"></div>
+        
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-pastel-darkPurple mb-4 drop-shadow-sm">
+                🏫 الابتدائية الثالثة والمتوسطة الثانية بالحوية
+            </h1>
+            <p class="text-lg text-pastel-darkPurple opacity-80 mb-6 font-semibold">بوابة الملفات التعليمية والإدارية</p>
+            
+            <!-- شريط البحث -->
+            <div class="max-w-xl mx-auto relative">
+                <input type="text" id="searchInput" placeholder="ابحثي عن ملف (مثال: خطة، جدول، تعميم)..." 
+                    class="w-full pl-4 pr-12 py-3 rounded-full border-2 border-white focus:border-purple-300 focus:outline-none shadow-sm transition-colors text-gray-700 bg-white/90 backdrop-blur-sm placeholder-gray-400 font-semibold">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
+                    <span class="text-2xl">🔍</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container mx-auto px-4 flex-grow flex flex-col mb-12">
+        
+        <!-- قسم الفيديو -->
+        <div class="w-full max-w-4xl mx-auto mb-12">
+            <div class="bg-white p-2 md:p-4 rounded-3xl shadow-lg border border-purple-100 relative overflow-hidden group">
+                <!-- زينة للإطار -->
+                <div class="absolute -inset-1 bg-gradient-to-r from-pink-300 to-purple-300 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                
+                <div class="relative bg-black rounded-2xl overflow-hidden aspect-video">
+                    <!-- استبدل رابط src برابط الفيديو الفعلي الخاص بك -->
+                    <video 
+                        controls 
+                        class="w-full h-full object-cover"
+                        poster="https://placehold.co/1280x720/E2D4F0/5E4A7D?text=فيديو+المدرسة+التعريفي"
+                    >
+                        <source src="رابط_الفيديو_هنا.mp4" type="video/mp4">
+                        عذراً، متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+                <div class="mt-4 text-center">
+                    <h2 class="text-xl font-bold text-pastel-darkPurple">مرحباً بكم في مدرستنا 🌟</h2>
+                    <p class="text-gray-500 text-sm mt-1">شاهد الفيديو التعريفي لأبرز إنجازات ومرافق المدرسة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تصنيفات الملفات (Tabs) -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10" id="categoryTabs">
+            <!-- سيتم توليد الأزرار عبر JavaScript -->
+        </div>
+
+        <!-- شبكة الملفات -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="filesContainer">
+            <!-- سيتم توليد الملفات هنا -->
+        </div>
+
+        <!-- حالة عدم وجود نتائج -->
+        <div id="noResults" class="hidden text-center py-12">
+            <span class="text-6xl mb-4 block">📭</span>
+            <h3 class="text-2xl font-bold text-pastel-darkPurple">عذراً، لا توجد ملفات مطابقة لبحثك</h3>
+            <p class="text-gray-500 mt-2">جربي كلمات مفتاحية أخرى أو تصفحي جميع الأقسام.</p>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="bg-white border-t border-purple-100 py-6 text-center mt-auto shadow-inner">
+        <p class="text-pastel-darkPurple font-semibold">© 2023 الابتدائية الثالثة والمتوسطة الثانية بالحوية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- صندوق التنبيهات (Toast) بدلاً من alert -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none">
+        <!-- سيتم إضافة التنبيهات هنا -->
+    </div>
+
+    <script>
+        // التبويبات المطلوبة بالضبط
+        const categories = [
+            { id: 'all', name: 'الكل', icon: '📁' },
+            { id: 'admin', name: 'الإدارة المدرسية', icon: '💼' },
+            { id: 'teaching', name: 'التعليم والتعلم', icon: '📖' },
+            { id: 'outcomes', name: 'نواتج التعلم', icon: '📈' },
+            { id: 'environment', name: 'البيئة المدرسية', icon: '🏫' }
+        ];
+
+        // بيانات الملفات الوهمية موزعة على التبويبات الأربعة
+        const files = [
+            // الإدارة المدرسية
+            { id: 1, title: 'الخطة التشغيلية للمدرسة', category: 'admin', date: '2023-08-20', size: '2.4 MB', type: 'pdf' },
+            { id: 2, title: 'سجلات المجالس واللجان', category: 'admin', date: '2023-09-05', size: '1.8 MB', type: 'doc' },
+            { id: 3, title: 'الهيكل التنظيمي', category: 'admin', date: '2023-08-25', size: '1.1 MB', type: 'ppt' },
+            { id: 4, title: 'ملف مديرة المدرسة والإنجازات', category: 'admin', date: '2023-11-01', size: '3.5 MB', type: 'pdf' },
+            
+            // التعليم والتعلم
+            { id: 5, title: 'سجلات إنجاز المعلمات', category: 'teaching', date: '2023-11-10', size: '5.0 MB', type: 'pdf' },
+            { id: 6, title: 'أدلة استراتيجيات التدريس الحديثة', category: 'teaching', date: '2023-10-12', size: '4.2 MB', type: 'pdf' },
+            { id: 7, title: 'نماذج خطط الدروس التفاعلية', category: 'teaching', date: '2023-09-15', size: '2.5 MB', type: 'ppt' },
+            { id: 8, title: 'تطبيقات التقنية في التعليم', category: 'teaching', date: '2023-10-05', size: '1.9 MB', type: 'doc' },
+            
+            // نواتج التعلم
+            { id: 9, title: 'تحليل نتائج الاختبارات الدورية', category: 'outcomes', date: '2023-11-12', size: '3.1 MB', type: 'doc' },
+            { id: 10, title: 'خطط معالجة الفاقد التعليمي', category: 'outcomes', date: '2023-10-15', size: '1.5 MB', type: 'pdf' },
+            { id: 11, title: 'سجلات الدعم الأكاديمي', category: 'outcomes', date: '2023-10-20', size: '2.2 MB', type: 'doc' },
+            { id: 12, title: 'تقارير قياس الأداء والمستويات', category: 'outcomes', date: '2023-11-25', size: '4.0 MB', type: 'pdf' },
+            
+            // البيئة المدرسية
+            { id: 13, title: 'خطط الأمن والسلامة', category: 'environment', date: '2023-08-25', size: '4.5 MB', type: 'pdf' },
+            { id: 14, title: 'سجلات التوجيه والإرشاد الطلابي', category: 'environment', date: '2023-09-10', size: '1.9 MB', type: 'doc' },
+            { id: 15, title: 'توثيق المرافق المدرسية والمعامل', category: 'environment', date: '2023-10-01', size: '8.4 MB', type: 'ppt' },
+            { id: 16, title: 'برامج الانضباط المدرسي', category: 'environment', date: '2023-11-05', size: '1.4 MB', type: 'pdf' }
+        ];
+
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+
+        const tabsContainer = document.getElementById('categoryTabs');
+        const filesContainer = document.getElementById('filesContainer');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        // دالة لاختيار الأيقونة بناءً على نوع الملف
+        function getFileIcon(type) {
+            switch(type) {
+                case 'pdf': return '📕';
+                case 'doc': return '📘';
+                case 'ppt': return '📙';
+                default: return '📄';
+            }
+        }
+
+        // توليد أزرار الأقسام
+        function renderTabs() {
+            tabsContainer.innerHTML = '';
+            categories.forEach(category => {
+                const isActive = currentCategory === category.id;
+                const button = document.createElement('button');
+                
+                // تصميم الزر مع تأثيرات جميلة
+                button.className = `px-6 py-2.5 rounded-full font-bold transition-all duration-300 transform shadow-sm flex items-center gap-2 border-2 
+                    ${isActive 
+                        ? 'bg-pastel-darkPurple text-white border-pastel-darkPurple scale-105 shadow-md' 
+                        : 'bg-white text-pastel-darkPurple border-purple-100 hover:border-purple-300 hover:bg-purple-50 hover:-translate-y-1'}`;
+                
+                button.innerHTML = `<span>${category.icon}</span> <span>${category.name}</span>`;
+                button.onclick = () => {
+                    currentCategory = category.id;
+                    renderTabs();
+                    renderFiles();
+                };
+                tabsContainer.appendChild(button);
+            });
+        }
+
+        // توليد وعرض الملفات
+        function renderFiles() {
+            filesContainer.innerHTML = '';
+            
+            const filteredFiles = files.filter(file => {
+                const matchesCategory = currentCategory === 'all' || file.category === currentCategory;
+                const matchesSearch = file.title.includes(currentSearchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filteredFiles.length === 0) {
+                filesContainer.classList.add('hidden');
+                noResults.classList.remove('hidden');
+            } else {
+                filesContainer.classList.remove('hidden');
+                noResults.classList.add('hidden');
+
+                filteredFiles.forEach(file => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl p-6 shadow-sm border border-purple-50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full group relative overflow-hidden';
+                    
+                    // البحث عن اسم القسم للعرض
+                    const categoryData = categories.find(c => c.id === file.category);
+                    
+                    card.innerHTML = `
+                        <div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-pink-200 to-purple-300 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="flex items-start justify-between mb-4">
+                            <span class="text-4xl drop-shadow-sm group-hover:scale-110 transition-transform">${getFileIcon(file.type)}</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-700 rounded-full">${categoryData ? categoryData.name : ''}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2 leading-tight group-hover:text-pastel-darkPurple transition-colors">${file.title}</h3>
+                        <div class="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500">
+                            <span class="flex items-center gap-1">🗓️ ${file.date}</span>
+                            <span class="font-semibold text-gray-400 bg-gray-50 px-2 py-0.5 rounded">${file.size}</span>
+                        </div>
+                        <button onclick="handleFileClick('${file.title}')" class="mt-4 w-full bg-gradient-to-r from-pink-100 to-purple-100 hover:from-pink-200 hover:to-purple-200 text-pastel-darkPurple font-bold py-2.5 rounded-xl transition-colors shadow-sm flex justify-center items-center gap-2">
+                            <span>فتح الملف</span> <span>📥</span>
+                        </button>
+                    `;
+                    filesContainer.appendChild(card);
+                });
+            }
+        }
+
+        // دالة مخصصة للتنبيه بدلاً من alert
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            
+            const toast = document.createElement('div');
+            toast.className = 'bg-pastel-darkPurple text-white px-6 py-3 rounded-full shadow-xl font-bold flex items-center gap-3 toast-enter pointer-events-auto';
+            toast.innerHTML = `
+                <span class="animate-pulse">⏳</span>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            // تفعيل الحركة للدخول
+            requestAnimationFrame(() => {
+                toast.classList.add('toast-enter-active');
+                toast.classList.remove('toast-enter');
+            });
+
+            // إخفاء وحذف بعد 3 ثواني
+            setTimeout(() => {
+                toast.classList.add('toast-leave');
+                toast.addEventListener('transitionend', () => {
+                    toast.remove();
+                });
+            }, 3000);
+        }
+
+        // معالجة الضغط على زر فتح الملف
+        function handleFileClick(fileName) {
+            showToast(`جاري تجهيز الملف: ${fileName}...`);
+        }
+
+        // مستمع أحداث البحث
+        searchInput.addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value.trim();
+            renderFiles();
+        });
+
+        // التهيئة الأولية
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTabs();
+            renderFiles();
+        });
+    </script>
+</body>
+</html>
