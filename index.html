@@ -25,7 +25,7 @@
                     colors: {
                         beige: {
                             50: '#FAF6F0',
-                            100: '#F3EADC',
+                            100: '#F3ECE1',
                             200: '#E8DCC8',
                             300: '#D6C4A8',
                         },
@@ -34,7 +34,7 @@
                             100: '#D8ECDF',
                             400: '#3E8E63',
                             500: '#2F6F4E',
-                            600: '#1E5631',
+                            600: '#1F4E37',
                             700: '#164225',
                         }
                     }
@@ -55,7 +55,7 @@
             <!-- صورة واجهة المدرسة من Google Drive مع سلسلة بدائل تلقائية -->
             <img
                 id="heroBannerImg"
-                src="https://lh3.googleusercontent.com/d/1zgL-VJQ9WGx1JFuaKb1lXLxTpXm_e48J=w1920"
+                src="https://lh3.googleusercontent.com/d/1zgL-VJQ9WGx1JFuaKb1lXLxTpXm_e48J"
                 referrerpolicy="no-referrer"
                 alt="واجهة الابتدائية الثالثة والمتوسطة الثانية بالحوية"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
@@ -76,7 +76,7 @@
                         بوابة الابتدائية الثالثة والمتوسطة الثانية بالحوية
                     </h1>
                     <p class="text-sm sm:text-lg md:text-xl text-beige-100 font-medium drop-shadow">
-                        البوابة الرقمية الرسمية لملفات ووثائق التقويم الخارجي
+                        المنصة الرقمية لتوثيق ملفات وتقارير المدرسة
                     </p>
                 </div>
             </div>
@@ -238,7 +238,7 @@
                 const fallbackStep = Number(imgEl.dataset.fallbackStep || '0');
                 if (fallbackStep === 0) {
                     imgEl.dataset.fallbackStep = '1';
-                    imgEl.src = 'https://drive.google.com/thumbnail?id=1zgL-VJQ9WGx1JFuaKb1lXLxTpXm_e48J&sz=w1920';
+                    imgEl.src = 'https://drive.google.com/thumbnail?id=1zgL-VJQ9WGx1JFuaKb1lXLxTpXm_e48J&sz=w2000';
                 } else {
                     imgEl.classList.add('hidden');
                 }
@@ -259,8 +259,7 @@
         ];
 
         // =========================================================================
-        // 3. مصفوفة المجلدات الـ 16 المطابقة لمجلدات المدرسة في Google Drive
-        // لإضافة الروابط: استبدلي '#' في خاصية url برابط المجلد الفعلي من Google Drive
+        // 3. مصفوفة المجلدات الـ 16 المربوطة مباشرة بمجلدات المدرسة في Google Drive
         // =========================================================================
         const foldersData = [
             // --- الإدارة المدرسية (5 مجلدات) ---
@@ -268,31 +267,31 @@
                 title: 'الخطة التشغيلية للمدرسة',
                 category: 'الإدارة المدرسية',
                 icon: 'fas fa-clipboard-list',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1D65G5MHoW15PU29V52PeZ8qpmeXvB4Zq?usp=drive_link'
             },
             {
                 title: 'الهيكل التنظيمي',
                 category: 'الإدارة المدرسية',
                 icon: 'fas fa-sitemap',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1_XL4NtwWFfDO5fIvVWcJbi6K-bQFbR0s?usp=drive_link'
             },
             {
                 title: 'سجلات المجالس واللجان',
                 category: 'الإدارة المدرسية',
                 icon: 'fas fa-users-rectangle',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1WH2aKB6WTHveFNPDXw1DgCcRgp3fY_mf?usp=drive_link'
             },
             {
                 title: 'النمو المهني',
                 category: 'الإدارة المدرسية',
                 icon: 'fas fa-graduation-cap',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1Sw0HG-vpaL6Fd1VhT731CO0Dy80ji8eU?usp=drive_link'
             },
             {
                 title: 'الرخصة المهنية',
                 category: 'الإدارة المدرسية',
                 icon: 'fas fa-id-card',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1shj6cZrt-EJpctx1AjU4LSFf5T0eHk88?usp=drive_link'
             },
 
             // --- التعليم والتعلم (4 مجلدات) ---
@@ -300,25 +299,25 @@
                 title: 'أدلة استراتيجيات التدريس الحديثة',
                 category: 'التعليم والتعلم',
                 icon: 'fas fa-book-open',
-                url: '#'
-            },
-            {
-                title: 'تطبيقات التقنية في التعليم',
-                category: 'التعليم والتعلم',
-                icon: 'fas fa-laptop-code',
-                url: '#'
-            },
-            {
-                title: 'سجلات إنجاز المعلمات',
-                category: 'التعليم والتعلم',
-                icon: 'fas fa-folder-open',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1ca_dw5pBk4hLDmcbweeMj8nYeFO57W1g?usp=drive_link'
             },
             {
                 title: 'نماذج خطط الدروس التفاعلية',
                 category: 'التعليم والتعلم',
                 icon: 'fas fa-file-lines',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1rLLzJOnR-IrDFLwL6Xj3MOb713cugydv?usp=drive_link'
+            },
+            {
+                title: 'تطبيقات التقنية في التعليم',
+                category: 'التعليم والتعلم',
+                icon: 'fas fa-laptop-code',
+                url: 'https://drive.google.com/drive/folders/1VbNS8u0YUtig2LXzG5fAkuXc35dBvPyH?usp=drive_link'
+            },
+            {
+                title: 'سجلات إنجاز المعلمات',
+                category: 'التعليم والتعلم',
+                icon: 'fas fa-folder-open',
+                url: 'https://drive.google.com/drive/folders/1Ae1xiC2CiaMigKapeF-EJGvHa9XZ2b9G?usp=drive_link'
             },
 
             // --- نواتج التعلم (3 مجلدات) ---
@@ -326,45 +325,45 @@
                 title: 'تحليل نتائج الاختبارات الدورية',
                 category: 'نواتج التعلم',
                 icon: 'fas fa-chart-pie',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1syb6cduMgJrBckZN3l2mQsv501mqG204?usp=drive_link'
             },
             {
                 title: 'تقارير قياس الأداء والمستويات',
                 category: 'نواتج التعلم',
                 icon: 'fas fa-file-contract',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1I-ba4cD2bosPAEZo01h_P0rufQCumEWQ?usp=drive_link'
             },
             {
                 title: 'خطط معالجة الفاقد التعليمي',
                 category: 'نواتج التعلم',
                 icon: 'fas fa-list-check',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1blxVSfk-ZZarq8pzoBa4gj038bLhTq2B?usp=drive_link'
             },
 
             // --- البيئة المدرسية (4 مجلدات) ---
             {
-                title: 'برامج الانضباط المدرسي',
+                title: 'خطط الأمن والسلامة',
                 category: 'البيئة المدرسية',
-                icon: 'fas fa-award',
-                url: '#'
+                icon: 'fas fa-shield-halved',
+                url: 'https://drive.google.com/drive/folders/1Rj3ljtzKgixvNHBlddQ0Dz0xWnFvYAlX?usp=drive_link'
             },
             {
                 title: 'توثيق المرافق المدرسية والمعامل',
                 category: 'البيئة المدرسية',
                 icon: 'fas fa-school',
-                url: '#'
-            },
-            {
-                title: 'خطط الأمن والسلامة',
-                category: 'البيئة المدرسية',
-                icon: 'fas fa-shield-halved',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1kDkntOILhUv6Ma9juaXoikDi70gwxRIO?usp=drive_link'
             },
             {
                 title: 'سجلات التوجيه والإرشاد الطلابي',
                 category: 'البيئة المدرسية',
                 icon: 'fas fa-hands-holding-child',
-                url: '#'
+                url: 'https://drive.google.com/drive/folders/1SSz2Cy4n8vT93SEs_HYSHYIoG929tTKO?usp=drive_link'
+            },
+            {
+                title: 'برامج الانضباط المدرسي',
+                category: 'البيئة المدرسية',
+                icon: 'fas fa-award',
+                url: 'https://drive.google.com/drive/folders/1VR0E1GK37pxLDvpRxdxmIAPCj7w2GGQS?usp=drive_link'
             }
         ];
 
@@ -522,17 +521,17 @@
                         href="${cleanUrl}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="w-full py-2.5 px-4 rounded-xl bg-beige-100 hover:bg-school-600 text-school-700 hover:text-white border border-beige-200 hover:border-school-600 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2"
+                        class="folder-link-btn w-full py-2.5 px-4 rounded-xl bg-beige-100 hover:bg-school-600 text-school-700 hover:text-white border border-beige-200 hover:border-school-600 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2"
                        >
                         <i class="fas fa-folder-open"></i>
-                        <span>فتح المجلد / عرض الملفات</span>
+                        <span>فتح المجلد</span>
                        </a>`
                     : `<button
                         type="button"
                         class="placeholder-folder-btn w-full py-2.5 px-4 rounded-xl bg-beige-100 hover:bg-school-600 text-school-700 hover:text-white border border-beige-200 hover:border-school-600 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                        >
                         <i class="fas fa-folder-open"></i>
-                        <span>فتح المجلد / عرض الملفات</span>
+                        <span>فتح المجلد</span>
                        </button>`;
 
                 card.innerHTML = `
@@ -556,6 +555,13 @@
 
                     ${actionHtml}
                 `;
+
+                const folderLinkBtn = card.querySelector('.folder-link-btn');
+                if (folderLinkBtn) {
+                    folderLinkBtn.addEventListener('click', () => {
+                        showToast(`جاري فتح مجلد: ${item.title}`);
+                    });
+                }
 
                 const placeholderBtn = card.querySelector('.placeholder-folder-btn');
                 if (placeholderBtn) {
